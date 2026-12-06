@@ -1,0 +1,11 @@
+/* Copia cifrada del panel en GitHub Pages (services/panel_publish.py): pantalla de acceso con los colores del panel */
+.web-login { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; background: var(--page); }
+.web-login form { width: min(340px, 90vw); padding: 28px; }
+.web-login h2 { margin: 0 0 6px; }
+.web-login label { display: block; margin: 14px 0 4px; font-size: 14px; }
+.web-login input { width: 100%; box-sizing: border-box; padding: 10px; font: inherit; color: var(--ink);
+  background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
+.web-login button { margin-top: 18px; width: 100%; }
+.web-error { min-height: 1.2em; margin: 10px 0 0; color: #d03b3b; font-size: 14px; }
+body.web-locked .wrap { display: none; }
+body.web-readonly #collect { display: none; }
