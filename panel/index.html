@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Métricas Datos Salvajes</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    try { const t = localStorage.getItem("panel-theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <div>
+        <h1>Métricas de los canales · <span id="channel-name">Datos Salvajes</span></h1>
+        <p class="sub" id="updated">Cargando…</p>
+      </div>
+      <div class="actions">
+        <span class="status" id="collect-status" role="status" aria-live="polite"></span>
+        <button class="primary" id="collect" type="button">Actualizar métricas</button>
+        <button class="icon-btn" id="theme" type="button" aria-label="Cambiar entre tema claro y oscuro" title="Tema claro u oscuro">◐</button>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="card" aria-labelledby="channels-title">
+        <div class="card-head"><h2 id="channels-title">Los canales</h2>
+          <p class="hint">Comparación conjunta. Pulsa un canal para ver su detalle abajo.</p></div>
+        <div class="table-scroll" id="channels"></div>
+      </section>
+
+      <section class="kpis" id="kpis" aria-label="Indicadores del canal"></section>
+
+      <section class="card" id="review" aria-labelledby="review-title" hidden></section>
+
+      <section class="card" aria-labelledby="ranking-title">
+        <div class="card-head">
+          <h2 id="ranking-title">Ranking de vídeos</h2>
+          <p class="hint" id="score-hint"></p>
+        </div>
+        <div class="table-scroll" id="ranking-wrap"></div>
+      </section>
+
+      <section class="card" id="detail" hidden aria-live="polite"></section>
+
+      <section class="card" aria-labelledby="groups-title">
+        <div class="card-head">
+          <h2 id="groups-title">Qué funciona</h2>
+          <p class="hint">Medias por grupo. Con menos de 3 vídeos en un grupo la diferencia todavía no es fiable.</p>
+        </div>
+        <div class="groups" id="groups"></div>
+      </section>
+    </main>
+  </div>
+    <link rel="stylesheet" href="web.css">
+  <div class="web-login" id="web-login">
+    <form id="web-login-form" class="card">
+      <h2>Panel de los canales</h2>
+      <p class="hint">Copia de solo lectura, cifrada. Los datos se descifran en tu navegador.</p>
+      <label for="web-user">Usuario</label>
+      <input id="web-user" autocomplete="username" required autofocus>
+      <label for="web-pass">Contraseña</label>
+      <input id="web-pass" type="password" autocomplete="current-password" required>
+      <p class="web-error" id="web-error" role="alert"></p>
+      <button class="primary" type="submit" id="web-submit">Entrar</button>
+    </form>
+  </div>
+
+  <script src="web.js"></script>
+</body>
+</html>
