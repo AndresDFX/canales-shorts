@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Métricas Datos Salvajes</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    try { const t = localStorage.getItem("panel-theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <div>
+        <h1>Métricas de los canales · <span id="channel-name">Datos Salvajes</span></h1>
+        <p class="sub" id="updated">Cargando…</p>
+      </div>
+      <div class="actions">
+        <span class="status" id="collect-status" role="status" aria-live="polite"></span>
+        <button class="primary" id="collect" type="button">Actualizar métricas</button>
+        <button class="icon-btn" id="theme" type="button" aria-label="Cambiar entre tema claro y oscuro" title="Tema claro u oscuro">◐</button>
+      </div>
+    </header>
+
+    <nav class="jump" aria-label="Secciones del panel">
+      <a href="#best-title">Resumen</a><a href="#actions-title">Accionables</a><a href="#channels-title">Canales</a>
+      <a href="#social-title" id="social-link" hidden>TikTok e Instagram</a><a href="#ranking-title">Ranking</a><a href="#groups-title">Qué funciona</a>
+    </nav>
+
+    <main id="main">
+      <section class="card" aria-labelledby="best-title">
+        <div class="card-head"><h2 id="best-title">¿Qué canal va mejor?</h2>
+          <p class="hint">Los canales de YouTube juntos y comparados. La clasificación suma el puesto de cada canal en cada indicador.</p></div>
+        <div class="kpis" id="totals" aria-label="Totales de todos los canales"></div>
+        <p class="verdict" id="best-verdict"></p>
+        <div id="podium"></div>
+        <div class="compare" id="compare"></div>
+      </section>
+
+      <section class="card" aria-labelledby="actions-title">
+        <div class="card-head"><h2 id="actions-title">Accionables de la semana</h2>
+          <p class="hint">Cada martes Claude compara cada canal con los Shorts que más crecen de su tema. Revisa el prompt, cópialo y pégalo en Claude Code para aplicarlo a los próximos vídeos.</p></div>
+        <div id="actions"></div>
+      </section>
+
+      <section class="card" aria-labelledby="channels-title">
+        <div class="card-head"><h2 id="channels-title">Los canales</h2>
+          <p class="hint">Comparación conjunta. Pulsa un canal para ver su detalle abajo.</p></div>
+        <div class="table-scroll" id="channels"></div>
+      </section>
+
+      <section class="card" id="social-card" aria-labelledby="social-title" hidden>
+        <div class="card-head"><h2 id="social-title">TikTok e Instagram</h2>
+          <p class="hint">Cada vídeo sale en las dos redes con la cola de Buffer, que pide sus cifras una vez al día. La mediana cuenta los publicados hace 48 horas o más.</p></div>
+        <div id="social"></div>
+      </section>
+
+      <section class="kpis" id="kpis" aria-label="Indicadores del canal"></section>
+
+      <section class="card" id="review" aria-labelledby="review-title" hidden></section>
+
+      <section class="card" aria-labelledby="ranking-title">
+        <div class="card-head">
+          <h2 id="ranking-title">Ranking de vídeos</h2>
+          <p class="hint" id="score-hint"></p>
+        </div>
+        <div class="table-scroll" id="ranking-wrap"></div>
+      </section>
+
+      <section class="card" id="detail" hidden aria-live="polite"></section>
+
+      <section class="card" aria-labelledby="groups-title">
+        <div class="card-head">
+          <h2 id="groups-title">Qué funciona</h2>
+          <p class="hint">Medias por grupo. Con menos de 3 vídeos en un grupo la diferencia todavía no es fiable.</p>
+        </div>
+        <div class="groups" id="groups"></div>
+      </section>
+    </main>
+  </div>
+    <link rel="stylesheet" href="web.css">
+  <div class="web-login" id="web-login">
+    <form id="web-login-form" class="card">
+      <div class="web-brand"><img src="favicon.svg" alt=""><h2>Panel de los canales</h2></div>
+      <p class="hint">Copia de solo lectura, cifrada. Los datos se descifran en tu navegador.</p>
+      <label for="web-user">Usuario</label>
+      <input id="web-user" autocomplete="username" required autofocus>
+      <label for="web-pass">Contraseña</label>
+      <div class="web-pass"><input id="web-pass" type="password" autocomplete="current-password" required>
+        <button type="button" class="web-eye" id="web-eye" aria-controls="web-pass" aria-pressed="false">Mostrar</button></div>
+      <p class="web-caps" id="web-caps" aria-live="polite"></p>
+      <p class="web-error" id="web-error" role="alert"></p>
+      <button class="primary" type="submit" id="web-submit">Entrar</button>
+    </form>
+  </div>
+
+  <script src="web.js"></script>
+</body>
+</html>
